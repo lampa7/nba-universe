@@ -1,4 +1,4 @@
-name: Prepare local JPEG images
+name: Download NBA photos as PNG
 on:
   workflow_dispatch:
   push:
@@ -8,29 +8,45 @@ on:
 permissions:
   contents: write
 jobs:
-  prepare:
+  photos:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Convert SVG assets to JPEG and consolidate images
+      - name: Download reusable basketball photographs and create PNG assets
         run: |
           sudo apt-get update
           sudo apt-get install -y imagemagick
           mkdir -p immagini
-          for file in immagini/*.svg; do
-            [ -e "$file" ] || continue
-            name="$(basename "$file" .svg)"
-            magick -background "#17283a" "$file" -alpha remove -alpha off -quality 90 "immagini/$name.jpg"
-          done
-          rm -rf img
-          rm -f immagini/*.svg
-      - name: Commit JPEG-only image folder
+          curl -L --fail "https://commons.wikimedia.org/wiki/Special:FilePath/Michael_Jordan.jpg?width=1000" -o /tmp/jordan.jpg
+          curl -L --fail "https://commons.wikimedia.org/wiki/Special:FilePath/LeBron_James_at_the_2022_NBA_All-Star_Game.jpg?width=1000" -o /tmp/lebron.jpg
+          curl -L --fail "https://commons.wikimedia.org/wiki/Special:FilePath/Stephen_Curry_(16640524995).jpg?width=1000" -o /tmp/curry.jpg
+          curl -L --fail "https://commons.wikimedia.org/wiki/Special:FilePath/Kobe_Bryant2_2014.jpg?width=1000" -o /tmp/kobe.jpg
+          curl -L --fail "https://commons.wikimedia.org/wiki/Special:FilePath/Stephen_Curry_and_Kevin_Durant.jpg?width=1200" -o /tmp/durant.jpg
+          curl -L --fail "https://commons.wikimedia.org/wiki/Special:FilePath/Giannis_Antetokounmpo_(39004611954).jpg?width=1000" -o /tmp/giannis.jpg
+          curl -L --fail "https://commons.wikimedia.org/wiki/Special:FilePath/Capital_One_Arena_interior_2017-04-19.jpg?width=1600" -o /tmp/arena1.jpg
+          curl -L --fail "https://commons.wikimedia.org/wiki/Special:FilePath/Crypto.com_Arena_interior_2024.jpg?width=1600" -o /tmp/arena2.jpg
+          curl -L --fail "https://commons.wikimedia.org/wiki/Special:FilePath/Lebron_basket_warriors.jpg?width=1600" -o /tmp/arena3.jpg
+          magick /tmp/jordan.jpg -auto-orient -resize '1200x1600>' immagini/player-jordan.png
+          magick /tmp/lebron.jpg -auto-orient -resize '1200x1600>' immagini/player-lebron.png
+          magick /tmp/curry.jpg -auto-orient -resize '1200x1600>' immagini/player-curry.png
+          magick /tmp/kobe.jpg -auto-orient -resize '1200x1600>' immagini/player-kobe.png
+          magick /tmp/durant.jpg -auto-orient -resize '1600x1200>' immagini/player-durant.png
+          magick /tmp/giannis.jpg -auto-orient -resize '1200x1600>' immagini/player-giannis.png
+          magick /tmp/arena1.jpg -auto-orient -resize '1800x1200>' immagini/hero-arena.png
+          magick /tmp/arena2.jpg -auto-orient -resize '1800x1200>' immagini/history-arena.png
+          magick /tmp/arena3.jpg -auto-orient -resize '1800x1200>' immagini/teams-arena.png
+          magick -size 320x320 xc:none -fill '#ff0033' -draw 'roundrectangle 20,70 300,250 48,48' -fill white -draw 'polygon 125,105 125,215 220,160' -resize 96x96 immagini/youtube.png
+          magick -size 320x320 xc:none -fill '#111111' -draw 'roundrectangle 20,20 300,300 60,60' -fill white -font DejaVu-Sans -pointsize 250 -gravity center -annotate +0-4 'X' -resize 96x96 immagini/x.png
+          magick -size 320x320 xc:none -fill '#d62976' -draw 'roundrectangle 20,20 300,300 70,70' -fill none -stroke white -strokewidth 18 -draw 'roundrectangle 78,78 242,242 45,45' -draw 'circle 160,160 160,115' -fill white -stroke none -draw 'circle 232,92 232,82' -resize 96x96 immagini/instagram.png
+          rm -f immagini/*.jpg
+      - name: Commit PNG assets and remove stylized files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A immagini img
+          find immagini -maxdepth 1 -type f ! -name '*.png' -delete
+          git add -A immagini
           if ! git diff --cached --quiet; then
-            git commit -m "Use one images folder with JPEG assets"
+            git commit -m "Replace illustrations with licensed PNG photos"
             git pull --rebase origin main
             git push
           fi
