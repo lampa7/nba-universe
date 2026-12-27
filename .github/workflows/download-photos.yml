@@ -50,3 +50,5 @@ jobs:
             git pull --rebase origin main
             git push
           fi
+
+# PNG photo assets are stored locally in immagini/.
