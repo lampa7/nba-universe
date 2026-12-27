@@ -1,0 +1,27 @@
+name: Download licensed NBA photos
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/download-photos.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Creative Commons photographs
+        run: |
+          mkdir -p immagini
+          curl -L --fail "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/LeBron_James_%281%29.jpg/960px-LeBron_James_%281%29.jpg" -o immagini/lebron-james.jpg
+          curl -L --fail "https://upload.wikimedia.org/wikipedia/commons/c/cd/Kevin_durant_2014.jpg" -o immagini/kevin-durant.jpg
+          curl -L --fail "https://upload.wikimedia.org/wikipedia/commons/e/ef/Capital_One_Arena_interior_2017-04-19.jpg" -o immagini/capital-one-arena.jpg
+          curl -L --fail "https://upload.wikimedia.org/wikipedia/commons/4/4a/Crypto.com_Arena_interior_2024.jpg" -o immagini/crypto-arena.jpg
+      - name: Commit image files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add immagini/*.jpg
+          git diff --cached --quiet || (git commit -m "Add locally stored licensed basketball photos" && git push)
