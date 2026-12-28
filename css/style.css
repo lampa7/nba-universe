@@ -49,3 +49,31 @@
  display:block;width:36px;height:36px;max-width:36px;max-height:36px;
  object-fit:cover;background:#fff;border-radius:50%;
 }
+
+/* Final social badges: same white circle, original logo images inside */
+.hero-social a,
+.hero-social a.youtube-social-link {
+  width:36px !important;
+  height:36px !important;
+  min-width:36px !important;
+  min-height:36px !important;
+  padding:0 !important;
+  border-radius:50% !important;
+  background:#fff !important;
+  display:grid !important;
+  place-items:center !important;
+  overflow:hidden !important;
+}
+.hero-social img.social-logo-image {
+  display:block !important;
+  width:27px !important;
+  height:27px !important;
+  max-width:27px !important;
+  max-height:27px !important;
+  object-fit:contain !important;
+  background:#fff !important;
+  border-radius:50% !important;
+}
+.hero-social img.youtube-logo {width:27px !important;height:27px !important;}
+.hero-social img.x-logo {width:27px !important;height:27px !important;}
+.hero-social img.instagram-logo {width:31px !important;height:31px !important;}
