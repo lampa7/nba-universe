@@ -1,4 +1,4 @@
-name: Prepare local JPEG images
+name: Prepare local basketball photos
 on:
   workflow_dispatch:
   push:
@@ -12,25 +12,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Convert SVG assets to JPEG and consolidate images
+      - name: Convert selected player photos to PNG
         run: |
           sudo apt-get update
-          sudo apt-get install -y imagemagick
-          mkdir -p immagini
-          for file in immagini/*.svg; do
-            [ -e "$file" ] || continue
-            name="$(basename "$file" .svg)"
-            magick -background "#17283a" "$file" -alpha remove -alpha off -quality 90 "immagini/$name.jpg"
+          sudo apt-get install -y imagemagick libheif1
+          set -e
+          for name in micheal_jordan lebron_james stephen_curry kobe_bryant kevin_durant giannis_antetokounmpo; do
+            magick "immagini/${name}.jpg" "immagini/${name}.png"
+            test -s "immagini/${name}.png"
           done
-          rm -rf img
-          rm -f immagini/*.svg
-      - name: Commit JPEG-only image folder
+      - name: Commit PNG player photos
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A immagini img
+          git add immagini/*.png
           if ! git diff --cached --quiet; then
-            git commit -m "Use one images folder with JPEG assets"
+            git commit -m "Add selected player photos as PNG"
             git pull --rebase origin main
             git push
           fi
