@@ -27,3 +27,14 @@
     min-height:36px;
   }
 }
+
+/* Uniform social icon circles */
+.hero-social a,
+.hero-social a.youtube-social-link {
+  width:36px;height:36px;min-width:36px;min-height:36px;
+  border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;
+}
+.hero-social a img {display:block;object-fit:contain;background:transparent;}
+.hero-social .youtube-social-icon {width:22px;height:17px;}
+.hero-social .x-social-icon,
+.hero-social .instagram-social-icon {width:19px;height:19px;}
