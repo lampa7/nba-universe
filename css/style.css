@@ -195,3 +195,33 @@
     max-width:34px !important;max-height:34px !important;
   }
 }
+
+
+/* Override definitivo: cerchi social più piccoli */
+.hero .hero-social a,
+.hero .hero-social a.youtube-social-link {
+  box-sizing:border-box !important;
+  width:32px !important;
+  height:32px !important;
+  min-width:32px !important;
+  min-height:32px !important;
+  max-width:32px !important;
+  max-height:32px !important;
+  padding:0 !important;
+  border-radius:50% !important;
+  overflow:hidden !important;
+}
+.hero .hero-social a img,
+.hero .hero-social a img.youtube-social-icon,
+.hero .hero-social a img.x-social-icon,
+.hero .hero-social a img.instagram-social-icon {
+  display:block !important;
+  width:25px !important;
+  height:25px !important;
+  min-width:25px !important;
+  min-height:25px !important;
+  max-width:25px !important;
+  max-height:25px !important;
+  object-fit:contain !important;
+  transform:none !important;
+}
