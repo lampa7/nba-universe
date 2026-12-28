@@ -165,3 +165,33 @@
     max-width:44px !important;max-height:44px !important;
   }
 }
+
+
+/* Dimensioni social ridotte per proporzionarle al titolo */
+.hero-social a,
+.hero-social a.youtube-social-link {
+  width:42px !important;
+  height:42px !important;
+  min-width:42px !important;
+  min-height:42px !important;
+}
+.hero-social a img,
+.hero-social a img.youtube-social-icon,
+.hero-social a img.x-social-icon,
+.hero-social a img.instagram-social-icon {
+  width:34px !important;
+  height:34px !important;
+  max-width:34px !important;
+  max-height:34px !important;
+}
+@media(max-width:560px) {
+  .hero-social a,.hero-social a.youtube-social-link {
+    width:42px !important;height:42px !important;
+    min-width:42px !important;min-height:42px !important;
+  }
+  .hero-social a img,.hero-social a img.youtube-social-icon,
+  .hero-social a img.x-social-icon,.hero-social a img.instagram-social-icon {
+    width:34px !important;height:34px !important;
+    max-width:34px !important;max-height:34px !important;
+  }
+}
