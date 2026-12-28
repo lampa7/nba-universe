@@ -77,3 +77,49 @@
 .hero-social img.youtube-logo {width:27px !important;height:27px !important;}
 .hero-social img.x-logo {width:27px !important;height:27px !important;}
 .hero-social img.instagram-logo {width:31px !important;height:31px !important;}
+
+
+/* Social icons: larger marks, balanced within the white circular buttons */
+.hero-social a,
+.hero-social a.youtube-social-link {
+  width: 58px !important;
+  height: 58px !important;
+  min-width: 58px !important;
+  min-height: 58px !important;
+  border-radius: 50% !important;
+  background: #fff !important;
+  display: grid !important;
+  place-items: center !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+}
+.hero-social .youtube-social-icon,
+.hero-social .x-social-icon,
+.hero-social .instagram-social-icon {
+  display: block !important;
+  width: 48px !important;
+  height: 48px !important;
+  max-width: 48px !important;
+  max-height: 48px !important;
+  object-fit: cover !important;
+  background: #fff !important;
+  border-radius: 50% !important;
+  transform: scale(1.22);
+}
+@media (max-width: 560px) {
+  .hero-social a,
+  .hero-social a.youtube-social-link {
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 52px !important;
+    min-height: 52px !important;
+  }
+  .hero-social .youtube-social-icon,
+  .hero-social .x-social-icon,
+  .hero-social .instagram-social-icon {
+    width: 44px !important;
+    height: 44px !important;
+    max-width: 44px !important;
+    max-height: 44px !important;
+  }
+}
