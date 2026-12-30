@@ -231,6 +231,6 @@
 .feature-grid .feature-card.feature-teams img {
   object-fit: cover !important;
   padding: 0 !important;
-  transform: scale(1.55) !important;
+  transform: scale(1.25) !important;
   transform-origin: center center !important;
 }
