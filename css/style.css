@@ -225,3 +225,12 @@
   object-fit:contain !important;
   transform:none !important;
 }
+
+
+/* Zoom dell'immagine nella scheda delle trenta squadre */
+.feature-grid .feature-card.feature-teams img {
+  object-fit: cover !important;
+  padding: 0 !important;
+  transform: scale(1.55) !important;
+  transform-origin: center center !important;
+}
