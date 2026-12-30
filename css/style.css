@@ -311,3 +311,21 @@
   object-fit:cover !important;
   border-radius:8px !important;
 }
+
+/* Loghi ufficiali delle franchigie NBA */
+.division-card li{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-height:36px;
+}
+.division-card li .team-logo{
+  display:block;
+  flex:0 0 30px;
+  width:30px;
+  height:30px;
+  object-fit:contain;
+}
+.division-card li span{
+  display:block;
+}
