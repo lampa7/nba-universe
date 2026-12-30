@@ -261,3 +261,22 @@
   object-fit:cover;
   border-radius:inherit;
 }
+
+/* Cornice arancione del marchio */
+.brand .brand-mark{
+  width:52px !important;
+  height:52px !important;
+  min-width:52px;
+  max-width:52px;
+  flex-basis:52px;
+  padding:4px;
+  background:var(--orange);
+  border-radius:14px;
+  overflow:hidden;
+}
+.brand .brand-mark img{
+  width:100% !important;
+  height:100% !important;
+  object-fit:cover;
+  border-radius:9px;
+}
